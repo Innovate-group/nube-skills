@@ -67,13 +67,15 @@ Es para el dev y para las sesiones de Claude que arrancan un tema nuevo o lo ret
 - `[MC 2026-09-17]` es María Cher (Argentina, y sus tiendas de Chile y Uruguay cuando se
   aclara).
 - `[GG …]` es Garçon García y `[VZ …]` es VZ.
+- `[PSL …]` es Peugeot Smart Living, que se sumó después.
 - **`[MC, antes de 2026-09-03]`** marca lo que viene del handoff original sin una fecha propia. Quiere
   decir "medido en María Cher hasta el 2026-09-03", que es la fecha en que se generó ese
   handoff.
 
 **Versiones de lo medido:**
 - Ipanema, de la 1.0.0 a la 1.2.2, que varía según la tienda ([modelo y CLI](05-modelo-y-cli.md));
-- `@tiendanube/cli`, de la 2.1.0 a la 2.3.1.
+- `@tiendanube/cli`, de la 2.1.0 a la 2.3.1;
+- en Peugeot Smart Living (`[PSL …]`), Ipanema 1.10.0 y `@tiendanube/cli` 3.0.0.
 
 Si tu instalación es de otra versión, medí antes de confiar en una cifra.
 

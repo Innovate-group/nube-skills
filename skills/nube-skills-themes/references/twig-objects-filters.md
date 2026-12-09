@@ -532,6 +532,8 @@ Resuelve un valor de setting `image_picker` (que comienza con `@media-lib:`) en 
 <img src="{{ media.sourceUrl }}" />
 ```
 
+⚠️ No funciona adentro de un `{% include … only %}`: la section queda vacía, sin error. Lo mismo vale para `snippets/image.tpl`, que lo llama. Un include que puede recibir la foto de un setting va **sin `only`**. Medido en Ipanema 1.10.0, el 2026-12-09.
+
 ---
 
 ## 7. Tags y funciones de plataforma

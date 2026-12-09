@@ -21,7 +21,9 @@ sus errores son silenciosos. Qué inputs llegan desde el editor está en
 - **Los `null` tiran la section:** un `for` sobre `null`, un método sobre un objeto que no
   existe en esa plantilla, una división por cero, un include a un archivo que no existe.
 - **`{% include %}` sin `only` le pasa al snippet todo el contexto del que lo llama.** Un
-  `{% set %}` con el mismo nombre que una variable del snippet la pisa sin ningún error.
+  `{% set %}` con el mismo nombre que una variable del snippet la pisa sin ningún error. Y
+  **con `only`, una foto cargada desde el editor deja la section vacía**, porque
+  `resolve_media` no funciona ahí.
 - **Metacampos:** acceso literal con punto, protegido con `| default()`. Nunca `attribute()`,
   nunca un subíndice.
 
@@ -237,6 +239,27 @@ la pisa, y no hay error: el snippet toma otra rama y sale mal renderizado.
   `product-form.tpl`. Incluido desde otro lado, abre vacío y sin error *[MC]*.
 - ⚠️ **Al incluir un block desde una section, pasale todo lo que lee del contexto,** aunque
   vaya en `null` *[GG]*.
+
+### Con `only`, una foto del editor tira la section
+
+⚠️ **Si un valor de `image_picker` llega a `resolve_media` adentro de un
+`{% include … only %}`, la section queda vacía,** sin error *[PSL 2026-12-09]*. El que llama
+a `resolve_media` es `snippets/image.tpl`, así que le pasa a cualquier snippet incluido con
+`only` que dibuje con `image.tpl` la foto de un setting.
+
+- **Caso:** el banner intercalado en la grilla de categoría se incluía con
+  `{% include 'snippets/psl-grid-banner.tpl' with { banner: … } only %}`. Con la foto de muestra
+  andaba, porque es una URL de `static_url` y `image.tpl` no llama a `resolve_media` para eso.
+  Cuando el comerciante subió la primera foto (`@media-lib:…`), `main-products-grid` desapareció
+  del HTML en las categorías que mostraban el banner. Donde no había banner, se veía bien.
+- **Cómo se aisló:** el mismo tipo de valor se dibujaba bien en un block `banner` que llama a
+  `image.tpl` sin `only`. Se sacó solo el `only` de los includes, sin tocar lo guardado, y la
+  section volvió con la foto y su `<picture>` completo.
+- **Regla:** un include que puede llegar a `image.tpl` con un valor de `image_picker` va **sin
+  `only`**. No se sabe qué parte del contexto usa el filtro. Para aislar el snippet, ponele un
+  prefijo a sus variables (`gb_*`) en vez de usar `only`.
+- **Verificación:** la foto de muestra no pasa por esta rama. Cargá una foto real en el
+  editor, guardá y buscá `id="ns-section-<id>"` en el HTML de la preview.
 
 ### Los acumuladores se declaran ANTES del `for`
 

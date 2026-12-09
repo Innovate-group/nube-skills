@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 — 2026-12-09
+
+- **Con `only`, una foto del editor tira la section.** Si un valor de `image_picker` llega a `resolve_media`, directo o a través de `snippets/image.tpl`, adentro de un `{% include … only %}`, la section desaparece del HTML sin ningún error. Con la foto de muestra no se ve, porque es una URL y no pasa por el filtro: aparece recién cuando el comerciante sube la primera foto. Medido en Peugeot Smart Living, con Ipanema 1.10.0. Queda en [`docs/handoff/07-twig.md`](docs/handoff/07-twig.md), en la referencia de `resolve_media` y en la fila de `image_picker` de `nube-skills-section`. El handoff suma la etiqueta de fuente `[PSL …]`.
+
 ## 1.5.0 — 2026-09-30
 
 - **El handoff de Ipanema pasa a vivir en el plugin.** [`docs/handoff/`](docs/handoff/README.md) junta lo aprendido en María Cher (con sus tiendas de Chile y Uruguay), Garçon García y VZ. El `HANDOFF-IPANEMA.md` que se venía copiando a mano entre proyectos quedó congelado el 2026-09-03, y lo aprendido después vivía repartido en el `CLAUDE.md` de cada proyecto. Ahora son 16 capítulos por tema (arranque, skills, sync y reglas, diseño y ui-kit, CLI, schema, Twig, plataforma, producto y carrito, CSS, JS, plantillas, límites y Admin API, patrones, verificación, multi-país) más plantillas del `CLAUDE.md` del proyecto, del `ui-kit.md` y de una skill de ui-kit por proyecto. Lectura obligatoria: `README` + `01`–`03`.

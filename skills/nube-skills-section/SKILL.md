@@ -92,7 +92,7 @@ Regla de oro: **ningún texto, imagen o color del diseño se hardcodea** (venga 
 |---|---|---|
 | Título / texto corto | `text` | Default con clave `t:defaults.<section>.<campo>` |
 | Párrafo con formato | `richtext` | Ídem |
-| Imagen / ilustración | `image_picker` | Render SIEMPRE vía `snippets/image.tpl` (responsive AVIF/WebP); el valor se resuelve con `resolve_media` |
+| Imagen / ilustración | `image_picker` | Render SIEMPRE vía `snippets/image.tpl` (responsive AVIF/WebP); el valor se resuelve con `resolve_media`. Nunca detrás de un `{% include … only %}`: con una foto real, la section queda vacía |
 | Botón / CTA | `url` + `text` (label) | Label con default `t:` |
 | Color puntual | `color` | Si coincide con un color global del tema → `default_setting: "<id-global>"` en lugar de duplicar el hex |
 | Espaciado / tamaño variable | `range` | Con `min`/`max`/`step`/`unit` razonables |
